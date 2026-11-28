@@ -50,15 +50,20 @@ class BST:
             return
         arr=[]
         cont=0  #for counting visited Node
+        level=0
         arr.append(root)
         while cont<len(arr):
-            temp=arr[cont]
-            cont+=1
-            print(temp.data,end=" ")
-            if temp.left:
-                arr.append(temp.left)
-            if temp.right:
-                arr.append(temp.right)
+            node_count=len(arr)-cont
+            print("\n Level:",level,end=" ")
+            for i in range(node_count):
+                temp=arr[cont]
+                cont+=1
+                print(temp.data,end=" ")
+                if temp.left:
+                    arr.append(temp.left)
+                if temp.right:
+                    arr.append(temp.right)
+            level+=1
 
 bst = BST()
 
@@ -73,6 +78,7 @@ print("Inorder Traversal:")
 bst.inorder(bst.root)
 
 
-print("\nLevel Order Traverse:")
+print("\nLevel Order Traversal:")
 bst.level_order(bst.root)
+
 
